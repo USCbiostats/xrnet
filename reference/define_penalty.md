@@ -93,6 +93,7 @@ regularization for predictors or external data in
 ## Examples
 
 ``` r
+
 # define ridge penalty with penalty grid split into 30 values
 my_penalty <- define_penalty(penalty_type = 0, num_penalty = 30)
 

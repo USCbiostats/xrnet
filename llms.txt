@@ -11,11 +11,11 @@ coverage](https://codecov.io/gh/USCbiostats/xrnet/branch/master/graph/badge.svg)
 The **xrnet** R package is an extension of regularized regression
 (i.e. ridge regression) that enables the incorporation of external data
 that may be informative for the effects of predictors on an outcome of
-interest. Let $y$ be an n-dimensional observed outcome vector, $X$ be a
-set of *p* potential predictors observed on the *n* observations, and
-$Z$ be a set of *q* external features available for the *p* predictors.
-Our model builds off the standard two-level hierarchical regression
-model,
+interest. Let $`y`$ be an n-dimensional observed outcome vector, $`X`$
+be a set of *p* potential predictors observed on the *n* observations,
+and $`Z`$ be a set of *q* external features available for the *p*
+predictors. Our model builds off the standard two-level hierarchical
+regression model,
 
 ![](reference/figures/eqn1.gif)
 
@@ -33,11 +33,11 @@ following objective function (ignoring intercept terms):
 ![](reference/figures/eqn3.gif)
 
 Note that our model allows for the predictor coefficients, beta, to
-shrink towards potentially informative values based on the matrix $Z$.
+shrink towards potentially informative values based on the matrix $`Z`$.
 In the event the external data is not informative, we can shrink alpha
 towards zero, returning back to a standard regularized regression. To
 efficiently fit the model, we rewrite this convex optimization with the
-variable substitution $gamma = beta - Z*alpha$. The problem is then
+variable substitution $`gamma = beta - Z * alpha`$. The problem is then
 solved as a standard regularized regression in which we allow the
 penalty value and type (ridge / lasso) to be variable-specific:
 
@@ -54,6 +54,7 @@ extend to other outcomes (i.e. survival) in the next release.
 #### From CRAN
 
 ``` r
+
 install.packages("xrnet")
 ```
 
@@ -72,6 +73,7 @@ install.packages("xrnet")
     (optionally install potentially unstable development branch)
 
 ``` r
+
 # Master branch
 devtools::install_github("USCbiostats/xrnet")
 ```
@@ -84,6 +86,7 @@ continuous outcome variable (y). First, load the package and the example
 data:
 
 ``` r
+
 library(xrnet)
 data(GaussianExample)
 ```
@@ -99,6 +102,7 @@ standard regularized regression model will be fit. By default, a lasso
 penalty is applied to both the predictors and the external data.
 
 ``` r
+
 xrnet_model <- xrnet(
   x = x_linear, 
   y = y_linear, 
@@ -136,6 +140,7 @@ follows.
     external variables
 
 ``` r
+
 xrnet_model <- xrnet(
   x = x_linear, 
   y = y_linear, 
@@ -154,6 +159,7 @@ previously, a standard regularized regression is fit if no external data
 is provided.
 
 ``` r
+
 xrnet_model <- xrnet(
   x = x_linear, 
   y = y_linear, 
@@ -171,6 +177,7 @@ determine the optimal values for the penalties. The cross-validation
 function `tune_xrnet` is used as follows.
 
 ``` r
+
 cv_xrnet <- tune_xrnet(
   x = x_linear, 
   y = y_linear, 
@@ -186,6 +193,7 @@ plot of the mean cross-validation error across the grid of penalties
 with the `plot` function.
 
 ``` r
+
 plot(cv_xrnet)
 ```
 
@@ -197,6 +205,7 @@ fixing the value of either the penalty on `x` or the external penalty on
 `x` or `external`.
 
 ``` r
+
 plot(cv_xrnet, p = "opt")
 ```
 
@@ -209,6 +218,7 @@ path(s). `coef` is a another help function that can be used to return
 the coefficients for a combination of penalty values as well.
 
 ``` r
+
 predy <- predict(cv_xrnet, newdata = x_linear)
 estimates <- coef(cv_xrnet)
 ```
@@ -225,6 +235,7 @@ the R package. To access the file in the R package, use
 the example below.
 
 ``` r
+
 x_big <- bigmemory::read.big.matrix(system.file("extdata", "x_linear.txt", package = "xrnet"), type = "double")
 ```
 
@@ -232,6 +243,7 @@ We can now fit a ridge regression model with the `big.matrix` version of
 the data and verify that we get the same estimates:
 
 ``` r
+
 xrnet_model_big <- xrnet(
   x = x_big, 
   y = y_linear, 
@@ -244,11 +256,13 @@ all.equal(xrnet_model$beta0, xrnet_model_big$beta0)
 ```
 
 ``` r
+
 all.equal(xrnet_model$betas, xrnet_model_big$betas)
 #> [1] TRUE
 ```
 
 ``` r
+
 all.equal(xrnet_model$alphas, xrnet_model_big$alphas)
 #> [1] TRUE
 ```

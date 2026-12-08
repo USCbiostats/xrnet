@@ -50,6 +50,7 @@ return a single point.
 ## Examples
 
 ``` r
+
 ## load example data
 data(GaussianExample)
 

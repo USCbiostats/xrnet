@@ -2,6 +2,8 @@
 
 ## xrnet 1.0.1
 
+CRAN release: 2025-12-18
+
 - Updates author metadata.
 
 ## xrnet 1.0.0
