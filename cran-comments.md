@@ -1,3 +1,3 @@
 ## Submission
 
-This is a patch version change to update the primary author's email address.
+This is a patch version to fix a breaking change in dependency RcppEigen.
