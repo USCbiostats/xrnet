@@ -15,12 +15,12 @@ Source:
 [`DESCRIPTION`](https://github.com/USCbiostats/xrnet/blob/master/DESCRIPTION)
 
 Weaver G, Shen D (2026). *xrnet: Hierarchical Regularized Regression*. R
-package version 1.0.1, <https://github.com/USCbiostats/xrnet>.
+package version 1.0.2, <https://github.com/USCbiostats/xrnet>.
 
     @Manual{,
       title = {xrnet: Hierarchical Regularized Regression},
       author = {Garrett Weaver and Dixin Shen},
       year = {2026},
-      note = {R package version 1.0.1},
+      note = {R package version 1.0.2},
       url = {https://github.com/USCbiostats/xrnet},
     }
