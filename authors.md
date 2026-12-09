@@ -12,7 +12,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/USCbiostats/xrnet/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/USCbiostats/xrnet/blob/v1.0.2/DESCRIPTION)
 
 Weaver G, Shen D (2026). *xrnet: Hierarchical Regularized Regression*. R
 package version 1.0.2, <https://github.com/USCbiostats/xrnet>.
